@@ -5,7 +5,17 @@ FROM maven:3.9.6-eclipse-temurin-17 AS builder
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY . .
+
+# 1. Copia SOLO il file pom.xml
+COPY pom.xml .
+
+# 2. Scarica tutte le dipendenze Maven
+RUN mvn dependency:go-offline -B
+
+# 3. Copia la cartella del codice sorgente
+COPY src ./src
+
+# 4. Compila il progetto
 RUN mvn clean package -DskipTests
 
 # Tomcat aggiornato e uso di JRE per ridurre la superficie d'attacco
