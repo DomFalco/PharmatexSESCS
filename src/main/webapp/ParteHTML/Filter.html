@@ -108,7 +108,7 @@
 
         // 1. Svuota la tendina in modo sicuro
         while (select.firstChild) {
-            select.removeChild(select.firstChild);
+            select.firstChild.remove();
         }
 
         // 2. Usa DOMParser per analizzare la risposta come HTML in un contesto isolato
