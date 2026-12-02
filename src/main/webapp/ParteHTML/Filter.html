@@ -81,7 +81,8 @@
         var xhttp = new XMLHttpRequest();
         xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
-                document.getElementById("MatSelezione").innerHTML = this.responseText;
+                // Modificato: Chiamata alla funzione sicura invece di innerHTML
+                aggiornaSelectMateriale(this.responseText);
             }
         };
         xhttp.open("GET", "FiltraggioServletMateriale?prodotto="+prod, true);
@@ -93,11 +94,37 @@
         var xhttp = new XMLHttpRequest();
         xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
-                document.getElementById("MatSelezione").innerHTML = this.responseText;
+                // Modificato: Chiamata alla funzione sicura invece di innerHTML
+                aggiornaSelectMateriale(this.responseText);
             }
         };
         xhttp.open("GET", "FiltraggioServletMateriale?materiale="+mat + "&" + "prodotto=" +prod, true);
         xhttp.send();
+    }
+
+    // NUOVA FUNZIONE SICURA (Risolve la vulnerabilità DOM XSS segnalata da Snyk)
+    function aggiornaSelectMateriale(htmlResponse) {
+        var select = document.getElementById("MatSelezione");
+
+        // 1. Svuota la tendina in modo sicuro
+        while (select.firstChild) {
+            select.removeChild(select.firstChild);
+        }
+
+        // 2. Usa DOMParser per analizzare la risposta come HTML in un contesto isolato
+        var parser = new DOMParser();
+        var doc = parser.parseFromString(htmlResponse, "text/html");
+
+        // 3. Estrai solo i tag <option> (ignorando eventuali script maligni)
+        var options = doc.querySelectorAll("option");
+
+        // 4. Ricrea e aggiungi le opzioni in modo sicuro al tuo select
+        options.forEach(function(opt) {
+            var newOption = document.createElement("option");
+            newOption.value = opt.value;
+            newOption.textContent = opt.textContent; // textContent è sicuro al 100%
+            select.appendChild(newOption);
+        });
     }
 </script>
 </body>
