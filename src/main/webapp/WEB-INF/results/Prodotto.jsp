@@ -5,8 +5,8 @@
 <head>
     <link rel="stylesheet" type="text/css" href="ParteCSS/paginaProdotto.css">
     <link rel="stylesheet" type="text/css" href="ParteCSS/styleSito.css">
-    <!-- FIX SONARQUBE: Aggiunto integrity e crossorigin -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/4Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- FontAwesome locale -->
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.css">
     <% Prodotto p = (Prodotto) request.getAttribute("prodotto");
         String val = p.getIdProdotto().substring(3);
         int y = Integer.parseInt(val);

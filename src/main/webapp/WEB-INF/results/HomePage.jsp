@@ -4,13 +4,13 @@
 <%@ page import="model.Utente" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html lang="it"> <!-- FIX 1: Aggiunto lang="it" -->
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- FIX 2: Aggiunti integrity e crossorigin per la sicurezza (Snyk/Sonar) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/4Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- FontAwesome locale -->
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.css">
 
     <link rel="stylesheet" href="ParteCSS/CategorieProdotti.css">
     <link rel="stylesheet" href="ParteCSS/styleSito.css">
@@ -33,8 +33,49 @@
         }
     </script>
     <style>
+        /* Posiziona la barra di ricerca subito dopo le icone e ne imposta le dimensioni */
+        .topnav .search-container {
+            float: left;
+            margin-left: 8px;
+            margin-top: 8px;
+            margin-right: 0;
+        }
+
+        .topnav .search-container form {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+
+        .topnav .search-container input.nomeProdotto {
+            float: none;
+            margin: 0;
+            padding: 6px;
+            font-size: 16px;
+            border: none;
+            width: 15em;
+            height: 32px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+        }
+
+        .topnav .search-container button.cerca {
+            float: none;
+            margin: 0 0 0 3px;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background-color: #ffffff;
+            color: #000000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
         @media screen and (max-width: 1482px) {
-            /* FIX 3: Modificato il selettore per il pulsante hamburger */
             .topnav a:not(:first-child), .dropdown .dropbtn {
                 display: none;
             }
@@ -54,7 +95,7 @@
 
         @media screen and (max-width: 1482px) {
             .topnav.responsive {position: relative;}
-            .topnav.responsive button.icon { /* FIX 3 */
+            .topnav.responsive button.icon {
                 position: absolute;
                 right: 0;
                 top: 0;
@@ -77,6 +118,12 @@
 <body>
 <img src="immagini/logosito.png" class="sfondo" alt="Logo Pharmatex">
 <div class="topnav" id="myTopnav">
+
+    <!-- TASTO HOME -->
+    <div class="dropdown">
+        <a href="HomePage"><i class="fa fa-home"></i></a>
+    </div>
+
     <div class="dropdown">
         <button class="dropbtn" onclick="window.location.href='InizioServlet?action=Letto'">Letto
             <i class="fa fa-caret-down"></i>
@@ -133,7 +180,6 @@
         </div>
     </div>
 
-    <!-- FIX 3: Sostituito <a> con <button> per il menu mobile -->
     <button type="button" class="icon" onclick="myFunction()">&#9776;</button>
 
     <div class="dropdown">
@@ -172,19 +218,18 @@
     </div>
     <% } %>
 
-    <!-- FIX 4: Aggiunto id all'input e label nascosta per l'accessibilità -->
+    <!-- BARRA DI RICERCA -->
     <div class="search-container">
         <form action="RicercaServlet">
             <label for="searchInput" style="display: none;">Cerca per nome</label>
-            <input type="text" id="searchInput" placeholder="Cerca per nome" name="search">
-            <button type="submit" value="Cerca" class="cerca">
+            <input type="text" id="searchInput" placeholder="Cerca per nome" name="search" class="nomeProdotto">
+            <button type="submit" value="Cerca" class="cerca" aria-label="Cerca">
                 <i class="fa fa-search"></i>
             </button>
         </form>
     </div>
 </div>
 
-<!-- CONTENITORE PRODOTTI CON FIX PER LISTE VUOTE -->
 <%
     if (prod != null && !prod.isEmpty() && n >= 0) {
         int startIndex = Math.min(n, prod.size() - 1);

@@ -10,6 +10,20 @@
         {
             x="Email già presente!";
         }%>
+    <style>
+        /* Correzione: gli input restano dentro i margini del riquadro */
+        form table th {
+            box-sizing: border-box;
+        }
+
+        form table input {
+            display: block;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin: 4px 0 8px 0;
+        }
+    </style>
     <script>
         function validateRegistrazione(){
             var email = document.getElementById('email').value;
@@ -110,7 +124,7 @@
             var nazioneRGX=/^[A-Za-z]*$/;
             if((nazioneRGX.test(nazione ))==false)
             {
-                alert("Nome nazione errato!"); // <--- Modificato qui
+                alert("Nome nazione errato!");
                 return false;
             }
 

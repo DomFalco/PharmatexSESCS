@@ -6,15 +6,34 @@
     <link rel="stylesheet" type="text/css" href="ParteCSS/styleSito.css">
     <link rel="stylesheet" type="text/css" href="ParteCSS/Login.css">
     <title>Login Utente</title>
-    <% String x=" ";
-        if(request.getAttribute("parametri")!=null) {
-            x="Email o password errati!";
-        }%>
+    <%
+        String x = " ";
+        if (request.getAttribute("parametri") != null) {
+            x = "Email o password errati!";
+        }
+    %>
+    <style>
+        /* Correzione mirata: fa stare gli input dentro il riquadro senza toccare il resto */
+        form label {
+            display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        form input[type="email"],
+        form input[type="password"] {
+            display: block;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin: 8px 0 0 0 !important;
+        }
+    </style>
 </head>
 <body>
 <img src="immagini/logosito.png" class="sfondo" alt="Logo Pharmatex">
 
-<form action="LoginServlet" method="post">
+<form action="LoginServlet" method="post" onsubmit="return confermaParametri()">
     <table>
         <tr>
             <th scope="col">
@@ -24,12 +43,12 @@
                 </label>
                 <br>
 
-                <label for="password"><b>Inserisci la password</b>
+                <label for="password">Inserisci la password
                     <input type="password" placeholder="Inserisci la password" name="Password" id="password" required>
                 </label>
                 <br>
 
-                <button onclick="confermaParametri()" type="submit" id="submit" class="cart" aria-label="Effettua il login">Login</button>
+                <button type="submit" id="submit" class="cart" aria-label="Effettua il login">Login</button>
                 <p style="color: red; text-align: center"><%=x%></p>
                 <br>
             </th>
@@ -50,19 +69,19 @@
         var password = document.getElementById('password').value;
         var emailRGX = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
         var resultEmail = emailRGX.test(email);
-        var passwordRGX=/^[a-zA-Z0-9!@#$%^&*]*$/;
-        var resultPassword=passwordRGX.test(password);
+        var passwordRGX = /^[a-zA-Z0-9!@#$%^&*]*$/;
+        var resultPassword = passwordRGX.test(password);
 
         if (password.length < 8) {
             alert("La password non rispetta il numero minimo di caratteri");
             return false;
         }
         if (resultEmail == false) {
-            alert("L'email non rispecchia il formato corretto.Riprovare");
+            alert("L'email non rispecchia il formato corretto. Riprovare");
             return false;
         }
         if (resultPassword == false) {
-            alert("La password non rispecchia il formato corretto.Riprovare");
+            alert("La password non rispecchia il formato corretto. Riprovare");
             return false;
         }
         return true;

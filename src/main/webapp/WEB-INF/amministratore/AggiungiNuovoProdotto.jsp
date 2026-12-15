@@ -4,8 +4,8 @@
 <head>
     <title>Aggiunta nuovo prodotto</title>
     <link rel="stylesheet" type="text/css" href="ParteCSS/AggiuntaProdotto.css">
-    <!-- FIX SONARQUBE: Aggiunto integrity e crossorigin -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/4Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- FontAwesome locale -->
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.css">
     <script>
         function validateNewProduct(){
             var idProdotto=document.getElementById('idProdotto').value;
@@ -102,11 +102,6 @@
         }
     </script>
     <style>
-        @media screen and (max-width: 1920px) {
-            textarea{
-                width: 80%;
-            }
-        }
         table {
             border: 3px solid green;
             padding: 5px;
@@ -114,7 +109,30 @@
             margin-left: auto;
             margin-right: auto;
             margin-top: 5%;
+            width: 60%;
+            table-layout: fixed;
+        }
+
+        table th.inserimento1,
+        table th.inserimento {
             width: 50%;
+            box-sizing: border-box;
+            padding: 10px 15px;
+            vertical-align: top;
+        }
+
+        table th input,
+        table th select,
+        table th textarea {
+            display: block;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin: 4px auto 10px auto;
+        }
+
+        table th textarea {
+            resize: vertical;
         }
     </style>
 </head>
@@ -156,7 +174,7 @@
                 <label for="lunghezza">Inserisci la lunghezza</label>
                 <input type="text" name="lunghezza" id="lunghezza"><br>
                 <label for="prezzo">Inserisci il prezzo</label>
-                <input  type="text" name="prezzo" id="prezzo"><br>
+                <input type="text" name="prezzo" id="prezzo"><br>
                 <label for="quantita">Inserisci la quantità</label>
                 <input type="text" name="quantita" id="quantita"><br>
             </th>

@@ -1,6 +1,7 @@
 services:
   app:
     image: domfalco/pharmatex:latest
+    build: .
     container_name: pharmatex-app
     restart: unless-stopped
     ports:
